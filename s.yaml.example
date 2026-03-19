@@ -1,0 +1,33 @@
+edition: 3.0.0
+name: resume-analyzer-app
+
+resources:
+  resume_backend:
+    component: fc3
+    props:
+      region: cn-hangzhou
+      functionName: resume-analyzer-api
+      runtime: custom-container
+      customContainerConfig:
+        image: "xxx.cn-hangzhou.personal.cr.aliyuncs.com/xxx"
+        port: 9000
+
+      diskSize: 512
+      memorySize: 512
+      cpu: 0.5
+      timeout: 60
+      internetAccess: true
+
+      environmentVariables:
+        DASHSCOPE_API_KEY: "sk-dxx"
+        USE_CACHE: "True"
+        REDIS_HOST: "xxx.redis.rds.aliyuncs.com"
+        REDIS_PORT: "6379"
+        REDIS_PASSWORD: "xxx"
+
+      triggers:
+        - triggerName: http-trigger
+          triggerType: http
+          triggerConfig:
+            authType: anonymous
+            methods: [GET, POST, OPTIONS]
